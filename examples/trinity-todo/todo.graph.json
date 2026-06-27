@@ -1,0 +1,112 @@
+{
+  "version": "1.0",
+  "name": "TodoApp",
+  "metadata": {
+    "source": "ExampleTrinityTodo",
+    "runtime": "swift-rex",
+    "platform": "ios",
+    "extractedFrom": "swift-rex/Examples/ExampleTrinityTodo"
+  },
+  "stores": [
+    {
+      "name": "TodoStore",
+      "state": [
+        {
+          "name": "items",
+          "type": "array",
+          "elementType": "object",
+          "default": []
+        },
+        {
+          "name": "filter",
+          "type": "string",
+          "default": "all"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "errorMessage",
+          "type": "string",
+          "optional": true,
+          "default": null
+        }
+      ],
+      "actions": [
+        {
+          "name": "addItem",
+          "params": [{ "name": "text", "type": "string" }]
+        },
+        {
+          "name": "toggleItem",
+          "params": [{ "name": "id", "type": "string" }]
+        },
+        {
+          "name": "removeItem",
+          "params": [{ "name": "id", "type": "string" }]
+        },
+        {
+          "name": "setFilter",
+          "params": [{ "name": "filter", "type": "string" }]
+        },
+        {
+          "name": "setLoading",
+          "params": [{ "name": "value", "type": "boolean" }]
+        },
+        {
+          "name": "clearCompleted",
+          "params": []
+        },
+        {
+          "name": "loadTodos",
+          "params": []
+        },
+        {
+          "name": "todosLoaded",
+          "params": [{ "name": "items", "type": "array", "elementType": "object" }]
+        },
+        {
+          "name": "setError",
+          "params": [{ "name": "message", "type": "string", "optional": true }]
+        },
+        {
+          "name": "clearError",
+          "params": []
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "name": "TodoList",
+      "store": "TodoStore",
+      "bindings": [
+        { "state": "items", "property": "filteredItems" },
+        { "state": "filter", "property": "filter" },
+        { "state": "loading", "property": "loading" },
+        { "state": "errorMessage", "property": "errorMessage" },
+        { "action": "addItem", "handler": "add" },
+        { "action": "toggleItem", "handler": "toggle" },
+        { "action": "removeItem", "handler": "remove" },
+        { "action": "setFilter", "handler": "setFilter" },
+        { "action": "loadTodos", "handler": "loadSample" },
+        { "action": "clearCompleted", "handler": "clearCompleted" },
+        { "action": "clearError", "handler": "dismissError" }
+      ]
+    },
+    {
+      "name": "TodoFilterBar",
+      "store": "TodoStore",
+      "bindings": [
+        { "state": "filter", "property": "filter" },
+        { "state": "items", "property": "activeCount" },
+        { "state": "items", "property": "completedCount" },
+        { "action": "setFilter", "handler": "setFilter" },
+        { "action": "loadTodos", "handler": "loadSample" },
+        { "action": "clearCompleted", "handler": "clearCompleted" }
+      ]
+    }
+  ]
+}

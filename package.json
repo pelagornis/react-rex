@@ -1,0 +1,17 @@
+{
+  "name": "root",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @pelagornis/rex && npm run build -w @pelagornis/rex-react && npm run build -w @pelagornis/rex-testing",
+    "test": "npm run test -w @pelagornis/rex && npm run test -w example-trinity-todo",
+    "test:trinity-todo": "npm run test -w example-trinity-todo",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

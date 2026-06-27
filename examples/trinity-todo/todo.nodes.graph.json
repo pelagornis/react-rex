@@ -1,0 +1,188 @@
+{
+  "id": "trinity-todo",
+  "version": "1.0.0",
+  "metadata": {
+    "source": "ExampleTrinityTodo",
+    "runtime": "swift-rex",
+    "platform": "ios",
+    "extractedFrom": "swift-rex/Examples/ExampleTrinityTodo"
+  },
+  "nodes": [
+    {
+      "id": "state:items",
+      "kind": "state",
+      "label": "Todo Items",
+      "data": {
+        "schema": "TodoItem[]",
+        "initialValue": []
+      }
+    },
+    {
+      "id": "state:filter",
+      "kind": "state",
+      "label": "Active Filter",
+      "data": {
+        "schema": "TodoFilter",
+        "initialValue": "all"
+      }
+    },
+    {
+      "id": "state:loading",
+      "kind": "state",
+      "label": "Loading",
+      "data": {
+        "schema": "boolean",
+        "initialValue": false
+      }
+    },
+    {
+      "id": "state:errorMessage",
+      "kind": "state",
+      "label": "Error Message",
+      "data": {
+        "schema": "string?",
+        "initialValue": null
+      }
+    },
+    {
+      "id": "action:addItem",
+      "kind": "action",
+      "label": "Add Item",
+      "data": { "payloadSchema": "{ text: string }" }
+    },
+    {
+      "id": "action:toggleItem",
+      "kind": "action",
+      "label": "Toggle Item",
+      "data": { "payloadSchema": "{ id: UUID }" }
+    },
+    {
+      "id": "action:removeItem",
+      "kind": "action",
+      "label": "Remove Item",
+      "data": { "payloadSchema": "{ id: UUID }" }
+    },
+    {
+      "id": "action:setFilter",
+      "kind": "action",
+      "label": "Set Filter",
+      "data": { "payloadSchema": "{ filter: TodoFilter }" }
+    },
+    {
+      "id": "action:setLoading",
+      "kind": "action",
+      "label": "Set Loading",
+      "data": { "payloadSchema": "{ value: boolean }" }
+    },
+    {
+      "id": "action:clearCompleted",
+      "kind": "action",
+      "label": "Clear Completed",
+      "data": { "payloadSchema": "{}" }
+    },
+    {
+      "id": "action:loadTodos",
+      "kind": "action",
+      "label": "Load Todos",
+      "data": { "payloadSchema": "{}", "effect": "async" }
+    },
+    {
+      "id": "action:todosLoaded",
+      "kind": "action",
+      "label": "Todos Loaded",
+      "data": { "payloadSchema": "{ items: TodoItem[] }" }
+    },
+    {
+      "id": "action:setError",
+      "kind": "action",
+      "label": "Set Error",
+      "data": { "payloadSchema": "{ message: string? }" }
+    },
+    {
+      "id": "action:clearError",
+      "kind": "action",
+      "label": "Clear Error",
+      "data": { "payloadSchema": "{}" }
+    },
+    {
+      "id": "reducer:todoStore",
+      "kind": "reducer",
+      "label": "Todo Store Reducer",
+      "data": { "handlerRef": "TodoStoreReducer" }
+    },
+    {
+      "id": "selector:filteredItems",
+      "kind": "selector",
+      "label": "Filtered Items",
+      "data": { "computeRef": "TodoStoreState.filteredItems" }
+    },
+    {
+      "id": "selector:activeCount",
+      "kind": "selector",
+      "label": "Active Count",
+      "data": { "computeRef": "TodoStoreState.activeCount" }
+    },
+    {
+      "id": "selector:completedCount",
+      "kind": "selector",
+      "label": "Completed Count",
+      "data": { "computeRef": "TodoStoreState.completedCount" }
+    },
+    {
+      "id": "module:todo",
+      "kind": "module",
+      "label": "Todo Module",
+      "data": {
+        "exports": [
+          "state:items",
+          "state:filter",
+          "state:loading",
+          "state:errorMessage",
+          "action:addItem",
+          "action:toggleItem",
+          "action:removeItem",
+          "action:setFilter",
+          "action:setLoading",
+          "action:clearCompleted",
+          "action:loadTodos",
+          "action:todosLoaded",
+          "action:setError",
+          "action:clearError",
+          "reducer:todoStore",
+          "selector:filteredItems",
+          "selector:activeCount",
+          "selector:completedCount"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    { "id": "edge:dispatch-addItem", "kind": "dispatch", "source": "action:addItem", "target": "reducer:todoStore" },
+    { "id": "edge:dispatch-toggleItem", "kind": "dispatch", "source": "action:toggleItem", "target": "reducer:todoStore" },
+    { "id": "edge:dispatch-removeItem", "kind": "dispatch", "source": "action:removeItem", "target": "reducer:todoStore" },
+    { "id": "edge:dispatch-setFilter", "kind": "dispatch", "source": "action:setFilter", "target": "reducer:todoStore" },
+    { "id": "edge:dispatch-setLoading", "kind": "dispatch", "source": "action:setLoading", "target": "reducer:todoStore" },
+    { "id": "edge:dispatch-clearCompleted", "kind": "dispatch", "source": "action:clearCompleted", "target": "reducer:todoStore" },
+    { "id": "edge:dispatch-loadTodos", "kind": "dispatch", "source": "action:loadTodos", "target": "reducer:todoStore" },
+    { "id": "edge:dispatch-todosLoaded", "kind": "dispatch", "source": "action:todosLoaded", "target": "reducer:todoStore" },
+    { "id": "edge:dispatch-setError", "kind": "dispatch", "source": "action:setError", "target": "reducer:todoStore" },
+    { "id": "edge:dispatch-clearError", "kind": "dispatch", "source": "action:clearError", "target": "reducer:todoStore" },
+    { "id": "edge:update-items", "kind": "update", "source": "reducer:todoStore", "target": "state:items" },
+    { "id": "edge:update-filter", "kind": "update", "source": "reducer:todoStore", "target": "state:filter" },
+    { "id": "edge:update-loading", "kind": "update", "source": "reducer:todoStore", "target": "state:loading" },
+    { "id": "edge:update-errorMessage", "kind": "update", "source": "reducer:todoStore", "target": "state:errorMessage" },
+    { "id": "edge:select-filteredItems-items", "kind": "select", "source": "state:items", "target": "selector:filteredItems" },
+    { "id": "edge:select-filteredItems-filter", "kind": "select", "source": "state:filter", "target": "selector:filteredItems" },
+    { "id": "edge:select-activeCount", "kind": "select", "source": "state:items", "target": "selector:activeCount" },
+    { "id": "edge:select-completedCount", "kind": "select", "source": "state:items", "target": "selector:completedCount" },
+    { "id": "edge:effect-loadTodos", "kind": "dependency", "source": "action:loadTodos", "target": "action:todosLoaded", "label": "effect" },
+    { "id": "edge:module-items", "kind": "dependency", "source": "module:todo", "target": "state:items" },
+    { "id": "edge:module-filter", "kind": "dependency", "source": "module:todo", "target": "state:filter" },
+    { "id": "edge:module-loading", "kind": "dependency", "source": "module:todo", "target": "state:loading" },
+    { "id": "edge:module-errorMessage", "kind": "dependency", "source": "module:todo", "target": "state:errorMessage" },
+    { "id": "edge:module-reducer", "kind": "dependency", "source": "module:todo", "target": "reducer:todoStore" },
+    { "id": "edge:module-filteredItems", "kind": "dependency", "source": "module:todo", "target": "selector:filteredItems" },
+    { "id": "edge:module-activeCount", "kind": "dependency", "source": "module:todo", "target": "selector:activeCount" },
+    { "id": "edge:module-completedCount", "kind": "dependency", "source": "module:todo", "target": "selector:completedCount" }
+  ]
+}

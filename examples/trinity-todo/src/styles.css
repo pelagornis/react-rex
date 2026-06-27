@@ -1,0 +1,146 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+}
+
+.meta {
+  margin: 0;
+  color: #94a3b8;
+}
+
+.toolbar,
+.composer,
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar {
+  margin: 20px 0;
+  flex-direction: column;
+}
+
+.filters button {
+  background: #1e293b;
+  color: inherit;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #38bdf8;
+  color: #0f172a;
+  border-color: #38bdf8;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  background: #1d4ed8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.banner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.banner.error {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.loading {
+  color: #94a3b8;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.todo-list li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  background: #111827;
+}
+
+.todo-list li.completed strong {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.todo-list small {
+  display: block;
+  color: #64748b;
+}
+
+.todo-list .empty {
+  display: block;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.toggle,
+.remove {
+  background: transparent;
+  border: 1px solid #334155;
+  color: inherit;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #111827;
+  color: inherit;
+}
